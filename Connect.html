@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Dashboard</title>
+  <meta http-equiv="refresh" content="0; url=index.html">
+</head>
+<body>
+  <p>Redirecting to <a href="index.html">index.html</a>...</p>
+</body>
+</html>
+
+        <div class="section-card device-builder">
+          <div class="section-head" style="margin-top: 0;">
+            <div>
+              <h2>Add New Devices</h2>
+              <p>Add a device to any existing room/area, or create a new room/area.</p>
+            </div>
+          </div>
+          <form id="addDeviceForm" class="builder-form">
+            <div class="builder-field">
+              <label for="roomSelect">Room / Area</label>
+              <select id="roomSelect" required></select>
+            </div>
+            <div class="builder-field hidden" id="newRoomField">
+              <label for="newRoomInput">New Room / Area Name</label>
+              <input type="text" id="newRoomInput" placeholder="Example: Study Area">
+            </div>
+            <div class="builder-field">
+              <label for="newDeviceInput">Device Name</label>
+              <input type="text" id="newDeviceInput" placeholder="Example: Air Purifier" required>
+            </div>
+            <button class="primary-btn" type="submit">Add To Area</button>
+          </form>
+          <p id="addDeviceMessage" class="form-message">Added devices are auto-updated in Rooms and Devices sections.</p>
+        </div>
+      </section>
+
+      <section id="rooms" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Rooms</h2>
+            <p>Overview of your home zones and automation status.</p>
+          </div>
+        </div>
+        <div class="grid" id="roomsGrid"></div>
+      </section>
+
+      <section id="devices" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Devices Status</h2>
+            <p>Real-time visibility for connected devices.</p>
+          </div>
+        </div>
+        <div id="devicesList"></div>
+      </section>
+
+      <section id="energy" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Energy Usage</h2>
+            <p>Weekly consumption tracking to help reduce waste.</p>
+          </div>
+        </div>
+        <div class="section-card chart-card">
+          <canvas id="energyChart"></canvas>
+        </div>
+      </section>
+
+      <section id="settings" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Settings</h2>
+            <p>Customize the experience and core device behavior.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card"><strong>Notifications</strong><p style="color: var(--muted);">Push alerts for device changes and routines.</p></div>
+          <div class="card"><strong>WiFi Setup</strong><p style="color: var(--muted);">Connected to `HomeNet-5G` with secure pairing.</p></div>
+          <div class="card"><strong>Device Sync</strong><p style="color: var(--muted);">Last synchronized 3 minutes ago.</p></div>
+        </div>
+      </section>
+
+      <section id="profile" class="section">
+        <div class="section-head">
+          <div>
+            <h2>Profile</h2>
+            <p>Your account summary and connected preferences.</p>
+          </div>
+        </div>
+        <div class="section-card profile-card">
+          <div class="profile-item">
+            <span>Name</span>
+            <strong id="profileCardName">User</strong>
+          </div>
+          <div class="profile-item">
+            <span>Email</span>
+            <strong id="profileEmail">user@email.com</strong>
+          </div>
+          <div class="profile-item">
+            <span>Role</span>
+            <strong>Home Owner</strong>
+          </div>
+          <div class="profile-item">
+            <span>Automation Mode</span>
+            <strong>Balanced</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</section>
+
+<script src="Connect_Home.js"></script>
+
+</body>
+</html>

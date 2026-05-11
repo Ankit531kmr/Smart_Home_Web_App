@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+  <div id="pageLoader" class="page-loader">
+    <div class="loader-card glass-card">
+      <span class="spinner large" aria-hidden="true"></span>
+      <p>Loading your dashboard...</p>
+    </div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <div class="dashboard-shell">
+    <aside id="sidebar" class="sidebar glass-card">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-mark"><i class="fa-solid fa-house-signal"></i></div>
+          <div>
+            <strong>Smart Home</strong>
+            <span>Dashboard</span>
+          </div>
+        </div>
+        <button id="closeSidebar" class="icon-button mobile-only" type="button" aria-label="Close sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="profile-card">
+        <img id="sidebarAvatar" class="avatar" alt="Profile avatar">
+        <div>
+          <strong id="sidebarName">User</strong>
+          <span id="sidebarEmail">Signed in</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-link active" type="button" data-section="dashboard">
+          <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-link" type="button" data-section="devices">
+          <i class="fa-solid fa-sliders"></i><span>Devices</span>
+        </button>
+        <button class="nav-link" type="button" data-section="rooms">
+          <i class="fa-solid fa-door-open"></i><span>Rooms</span>
+        </button>
+        <button class="nav-link" type="button" data-section="energy">
+          <i class="fa-solid fa-bolt"></i><span>Energy</span>
+        </button>
+        <button class="nav-link" type="button" data-section="settings">
+          <i class="fa-solid fa-gear"></i><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="sidebarProfileBtn" class="footer-link" type="button">
+          <i class="fa-solid fa-user"></i>
+          <span>Profile</span>
+        </button>
+        <button id="sidebarLogoutBtn" class="footer-link danger" type="button">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-content">
+      <header class="topbar glass-card">
+        <div class="topbar-left">
+          <button id="openSidebar" class="icon-button" type="button" aria-label="Open sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <p class="topbar-kicker">Smart Home Dashboard</p>
+            <h1 id="pageTitle">Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </button>
+
+          <div class="profile-menu-wrap">
+            <button id="profileMenuBtn" class="profile-button" type="button">
+              <img id="topbarAvatar" class="avatar small" alt="Profile avatar">
+            </button>
+            <div id="profileMenu" class="profile-menu glass-card">
+              <button type="button" data-section-jump="settings">Settings</button>
+              <button type="button" id="menuLogoutBtn">Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="sections">
+        <section id="section-dashboard" class="section active">
+          <div class="stats-grid">
+            <article class="stat-card glass-card">
+              <span>Devices</span>
+              <strong id="statDevices">0</strong>
+              <small id="statActive">0 active</small>
+            </article>
+            <article class="stat-card glass-card">
+              <span>Rooms</span>
+              <strong id="statRooms">0</strong>
+              <small>Created for your home</small>
+            </article>
+            <article class="stat-card glass-card">
+              <span>Energy today</span>
+              <strong id="statEnergy">0.0 kWh</strong>
+              <small>Simulated usage</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Quick Add</p>
+                  <h2>Add Device</h2>
+                </div>
+              </div>
+              <form id="addDeviceForm" class="stack-form">
+                <div class="field">
+                  <label for="deviceName">Device name</label>
+                  <input id="deviceName" type="text" placeholder="Living Room Light" required>
+                </div>
+                <div class="field">
+                  <label for="deviceRoom">Room</label>
+                  <input id="deviceRoom" type="text" list="roomHints" placeholder="Living Room" required>
+                  <datalist id="roomHints"></datalist>
+                </div>
+                <div class="inline-field">
+                  <label class="switch-label">
+                    <span>Status default OFF</span>
+                    <input id="deviceStatus" type="checkbox">
+                    <span class="switch"></span>
+                  </label>
+                </div>
+                <button class="primary-button" type="submit">
+                  <span class="button-text">Save Device</span>
+                  <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+              </form>
+            </section>
+
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Live Devices</p>
+                  <h2>Device Grid</h2>
+                </div>
+                <div class="chip" id="deviceSummaryChip">0 devices</div>
+              </div>
+              <div id="dashboardDevices" class="device-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="section-devices" class="section">
+          <div class="section-toolbar glass-card">
+            <div class="field wide">
+              <label for="deviceSearch">Search devices</label>
+              <input id="deviceSearch" type="search" placeholder="Search by device name">
+            </div>
+            <div class="field wide">
+              <label for="roomFilter">Filter by room</label>
+              <select id="roomFilter"></select>
+            </div>
+          </div>
+
+          <div id="deviceSectionGrid" class="device-grid spacious"></div>
+        </section>
+
+        <section id="section-rooms" class="section">
+          <div class="content-grid single-column">
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Rooms</p>
+                  <h2>Room Overview</h2>
+                </div>
+              </div>
+              <div id="roomsGrid" class="rooms-grid"></div>
+            </section>
+
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Add Room</p>
+                  <h2>Create a new room</h2>
+                </div>
+              </div>
+              <form id="addRoomForm" class="stack-form inline-end">
+                <div class="field">
+                  <label for="roomName">Room name</label>
+                  <input id="roomName" type="text" placeholder="Bedroom" required>
+                </div>
+                <button class="primary-button" type="submit">
+                  <span class="button-text">Save Room</span>
+                  <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section id="section-energy" class="section">
+          <div class="content-grid single-column">
+            <div class="stats-grid">
+              <article class="stat-card glass-card">
+                <span>Total usage today</span>
+                <strong id="energyToday">0.0 kWh</strong>
+                <small>Estimated from active devices</small>
+              </article>
+              <article class="stat-card glass-card">
+                <span>Peak hour</span>
+                <strong id="energyPeak">7 PM</strong>
+                <small>Simulated pattern</small>
+              </article>
+              <article class="stat-card glass-card">
+                <span>Efficiency</span>
+                <strong id="energyEfficiency">92%</strong>
+                <small>Compared to baseline</small>
+              </article>
+            </div>
+
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Energy chart</p>
+                  <h2>Weekly usage</h2>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="energyChart"></canvas>
+              </div>
+            </section>
+
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Device usage</p>
+                  <h2>Simulated breakdown</h2>
+                </div>
+              </div>
+              <div id="energyBreakdown" class="breakdown-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="section-settings" class="section">
+          <div class="content-grid single-column">
+            <section class="panel glass-card">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-label">Profile</p>
+                  <h2>Update account settings</h2>
+                </div>
+              </div>
+
+              <form id="settingsForm" class="settings-form">
+                <div class="profile-preview">
+                  <img id="settingsAvatar" class="avatar large" alt="Profile avatar">
+                  <div>
+                    <strong id="settingsName">User</strong>
+                    <p id="settingsEmail">user@example.com</p>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="profileNameInput">Display name</label>
+                  <input id="profileNameInput" type="text" placeholder="Your name">
+                </div>
+
+                <div class="field">
+                  <label for="profileImageInput">Profile image URL</label>
+                  <input id="profileImageInput" type="url" placeholder="https://...">
+                </div>
+
+                <div class="field">
+                  <label class="switch-label">
+                    <span>Dark mode</span>
+                    <input id="darkModeToggle" type="checkbox">
+                    <span class="switch"></span>
+                  </label>
+                </div>
+
+                <button class="primary-button" type="submit">
+                  <span class="button-text">Update Profile</span>
+                  <span class="spinner hidden" aria-hidden="true"></span>
+                </button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/supabaseClient.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

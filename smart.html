@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Home Dashboard</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1f1f1f, #121212);
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0 16px 30px;
+    }
+
+    h1 { margin-top: 20px; }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 20px;
+      width: 220px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .icon {
+      font-size: 35px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 10px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .on { background: green; color: white; }
+    .off { background: red; color: white; }
+
+    .active {
+      box-shadow: 0 0 20px #00ff88;
+    }
+
+    input,
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 220px;
+    }
+
+    .section-box {
+      margin: 28px auto 0;
+      max-width: 860px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .device-list-card {
+      text-align: left;
+      background: rgba(255,255,255,0.05);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .device-list-card h4 {
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+
+    .device-list-card p {
+      margin: 0;
+      color: #c9c9c9;
+    }
+
+    .help-text {
+      color: #d0d0d0;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 600px) {
+      input,
+      select {
+        width: 100%;
+      }
+
+      .form-row {
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Smart Home</h1>
+
+<!-- LOGIN -->
+<div id="loginDiv">
+  <h2>Login / Signup</h2>
+  <input type="email" id="email" placeholder="Enter Email"><br><br>
+  <input type="password" id="password" placeholder="Enter Password"><br><br>
+
+  <button onclick="signUp()">Sign Up</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none;">
+
+  <button onclick="logout()">Logout</button>
+
+  <!-- Bedroom -->
+  <h2>Bedroom</h2>
+  <div class="container">
+
+    <div class="card" id="bedLightCard">
+      <div class="icon"><i class="fa-solid fa-lightbulb"></i></div>
+      <h3>Light</h3>
+      <p id="bedLightStatus">OFF</p>
+      <button onclick="setDevice('bedroom','light','ON')" class="on">ON</button>
+      <button onclick="setDevice('bedroom','light','OFF')" class="off">OFF</button>
+    </div>
+
+    <div class="card" id="bedFanCard">
+      <div class="icon"><i class="fa-solid fa-fan"></i></div>
+      <h3>Fan</h3>
+      <p id="bedFanStatus">OFF</p>
+      <button onclick="setDevice('bedroom','fan','ON')" class="on">ON</button>
+      <button onclick="setDevice('bedroom','fan','OFF')" class="off">OFF</button>
+    </div>
+
+  </div>
+
+  <!-- Hall -->
+  <h2>Hall</h2>
+  <div class="container">
+
+    <div class="card" id="hallACCard">
+      <div class="icon"><i class="fa-solid fa-snowflake"></i></div>
+      <h3>AC</h3>
+      <p id="hallACStatus">OFF</p>
+      <button onclick="setDevice('hall','ac','ON')" class="on">ON</button>
+      <button onclick="setDevice('hall','ac','OFF')" class="off">OFF</button>
+    </div>
+
+    <div class="card" id="hallTVCard">
+      <div class="icon"><i class="fa-solid fa-tv"></i></div>
+      <h3>TV</h3>
+      <p id="hallTVStatus">OFF</p>
+      <button onclick="setDevice('hall','tv','ON')" class="on">ON</button>
+      <button onclick="setDevice('hall','tv','OFF')" class="off">OFF</button>
+    </div>
+
+  </div>
+
+  <div class="section-box">
+    <h2>Add More Devices</h2>
+    <p class="help-text">Add devices to existing rooms or create a new room.</p>
+
+    <div class="form-row">
+      <select id="roomSelect" onchange="toggleCustomRoomInput()">
+        <option value="bedroom">Bedroom</option>
+        <option value="hall">Hall</option>
+        <option value="custom">+ Add New Room</option>
+      </select>
+      <input type="text" id="customRoom" placeholder="New room name" style="display:none;">
+      <input type="text" id="newDeviceName" placeholder="Device name (e.g. Lamp)">
+      <button onclick="addDeviceToRoom()">Add Device</button>
+    </div>
+
+    <p id="addDeviceMsg" style="color:#7ef0c8; margin-top:10px;"></p>
+  </div>
+
+  <div class="section-box">
+    <h2>Devices Section</h2>
+    <div id="devicesSection"></div>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<script>
+  var firebaseConfig = {
+    apiKey: "AIzaSyB2uaLF2rQTEdGKXjshxVZLvM6VMRGYGNw",
+    authDomain: "smarthomeapp-f8736.firebaseapp.com",
+    databaseURL: "https://smarthomeapp-f8736-default-rtdb.firebaseio.com",
+    projectId: "smarthomeapp-f8736"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+
+  function signUp() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    firebase.auth().createUserWithEmailAndPassword(email, password)
+      .then(function() { alert("Signup Successful"); })
+      .catch(function(err) { alert(err.message); });
+  }
+
+  function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    firebase.auth().signInWithEmailAndPassword(email, password)
+      .then(function() { alert("Login Successful"); })
+      .catch(function(err) { alert(err.message); });
+  }
+
+  function logout() {
+    firebase.auth().signOut();
+  }
+
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (user) {
+      document.getElementById("loginDiv").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+    } else {
+      document.getElementById("loginDiv").style.display = "block";
+      document.getElementById("dashboard").style.display = "none";
+    }
+  });
+
+  function setDevice(room, device, state) {
+    db.ref("rooms/" + room + "/" + device).set(state);
+  }
+
+  function normalizeKey(value) {
+    return value
+      .trim()
+      .toLowerCase()
+      .replace(/[.#$/\[\]]/g, "")
+      .replace(/\s+/g, "_");
+  }
+
+  function prettyLabel(value) {
+    return value
+      .replace(/_/g, " ")
+      .replace(/\b\w/g, function(ch) { return ch.toUpperCase(); });
+  }
+
+  function toggleCustomRoomInput() {
+    var roomSelect = document.getElementById("roomSelect");
+    var customRoom = document.getElementById("customRoom");
+    customRoom.style.display = roomSelect.value === "custom" ? "inline-block" : "none";
+  }
+
+  function addRoomOptionIfMissing(roomKey) {
+    var roomSelect = document.getElementById("roomSelect");
+    var exists = Array.from(roomSelect.options).some(function(option) {
+      return option.value === roomKey;
+    });
+
+    if (!exists) {
+      var option = document.createElement("option");
+      option.value = roomKey;
+      option.textContent = prettyLabel(roomKey);
+      roomSelect.insertBefore(option, roomSelect.querySelector('option[value="custom"]'));
+    }
+  }
+
+  function addDeviceToRoom() {
+    var roomSelectValue = document.getElementById("roomSelect").value;
+    var customRoomValue = document.getElementById("customRoom").value;
+    var deviceNameValue = document.getElementById("newDeviceName").value;
+    var addDeviceMsg = document.getElementById("addDeviceMsg");
+
+    var roomKey = roomSelectValue === "custom" ? normalizeKey(customRoomValue) : roomSelectValue;
+    var deviceKey = normalizeKey(deviceNameValue);
+
+    if (!roomKey || !deviceKey) {
+      addDeviceMsg.style.color = "#ffb4b4";
+      addDeviceMsg.innerText = "Please enter valid room and device names.";
+      return;
+    }
+
+    db.ref("rooms/" + roomKey + "/" + deviceKey).set("OFF")
+      .then(function() {
+        addRoomOptionIfMissing(roomKey);
+        addDeviceMsg.style.color = "#7ef0c8";
+        addDeviceMsg.innerText = prettyLabel(deviceKey) + " added to " + prettyLabel(roomKey) + ".";
+
+        document.getElementById("newDeviceName").value = "";
+        if (roomSelectValue === "custom") {
+          document.getElementById("customRoom").value = "";
+          document.getElementById("roomSelect").value = roomKey;
+          toggleCustomRoomInput();
+        }
+      })
+      .catch(function(err) {
+        addDeviceMsg.style.color = "#ffb4b4";
+        addDeviceMsg.innerText = err.message;
+      });
+  }
+
+  function updateUI(statusId, cardId, state) {
+    document.getElementById(statusId).innerText = state || "OFF";
+    let card = document.getElementById(cardId);
+
+    if (state === "ON") {
+      card.classList.add("active");
+    } else {
+      card.classList.remove("active");
+    }
+  }
+
+  db.ref("rooms/bedroom/light").on("value", function(s) { updateUI("bedLightStatus", "bedLightCard", s.val()); });
+  db.ref("rooms/bedroom/fan").on("value", function(s) { updateUI("bedFanStatus", "bedFanCard", s.val()); });
+  db.ref("rooms/hall/ac").on("value", function(s) { updateUI("hallACStatus", "hallACCard", s.val()); });
+  db.ref("rooms/hall/tv").on("value", function(s) { updateUI("hallTVStatus", "hallTVCard", s.val()); });
+
+  db.ref("rooms").on("value", function(snapshot) {
+    var rooms = snapshot.val() || {};
+    var devicesSection = document.getElementById("devicesSection");
+    var html = "";
+
+    Object.keys(rooms).forEach(function(roomKey) {
+      var devicesObj = rooms[roomKey] || {};
+      var deviceNames = Object.keys(devicesObj).map(function(deviceKey) {
+        return prettyLabel(deviceKey) + " (" + (devicesObj[deviceKey] || "OFF") + ")";
+      });
+
+      addRoomOptionIfMissing(roomKey);
+
+      html +=
+        '<div class="device-list-card">' +
+        '<h4>' + prettyLabel(roomKey) + '</h4>' +
+        '<p>' + (deviceNames.length ? deviceNames.join(", ") : "No devices added yet.") + '</p>' +
+        '</div>';
+    });
+
+    if (!html) {
+      html = '<p style="color:#c9c9c9;">No rooms/devices found yet.</p>';
+    }
+
+    devicesSection.innerHTML = html;
+  });
+</script>
+
+</body>
+</html>
